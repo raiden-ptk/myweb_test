@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>西安美食店铺报告 — 面屋藏玄群聊整理</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --red: #C41E3A;
+    --gold: #D4A017;
+    --dark: #1a1a1a;
+    --warm-bg: #FFF8F0;
+    --card-bg: #FFFFFF;
+    --text: #2c2c2c;
+    --text-light: #666;
+    --border: #f0e6d8;
+    --accent-1: #E74C3C;
+    --accent-2: #F39C12;
+    --accent-3: #27AE60;
+    --accent-4: #8E44AD;
+    --accent-5: #2980B9;
+    --tag-bg: #FFF0E5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, sans-serif;
+    background: var(--warm-bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d1f1f 40%, #C41E3A 100%);
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.05) 0%, transparent 60%),
+                radial-gradient(circle at 70% 30%, rgba(255,255,255,0.03) 0%, transparent 50%);
+    animation: heroPulse 8s ease-in-out infinite;
+  }
+  @keyframes heroPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .hero h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 3.2em;
+    font-weight: 900;
+    position: relative;
+    letter-spacing: 4px;
+  }
+  .hero .subtitle {
+    font-size: 1.1em;
+    opacity: 0.85;
+    margin-top: 12px;
+    position: relative;
+  }
+  .hero .meta {
+    margin-top: 18px;
+    font-size: 0.9em;
+    opacity: 0.65;
+    position: relative;
+  }
+  .hero .emoji-deco {
+    position: absolute;
+    font-size: 3em;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+  .hero .emoji-deco:nth-child(1) { top: 20px; left: 10%; }
+  .hero .emoji-deco:nth-child(2) { top: 60px; right: 12%; }
+  .hero .emoji-deco:nth-child(3) { bottom: 20px; left: 25%; }
+
+  /* ── Container ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* ── Stats Bar ── */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 30px 20px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat .num {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 2em;
+    font-weight: 900;
+    color: var(--red);
+  }
+  .stat .label { font-size: 0.85em; color: var(--text-light); margin-top: 4px; }
+
+  /* ── Section ── */
+  .section {
+    padding: 50px 0;
+  }
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 2em;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin: 12px auto 0;
+    border-radius: 2px;
+  }
+  .section-desc {
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 36px;
+    font-size: 0.95em;
+  }
+
+  /* ── TOP 10 Table ── */
+  .top10-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+  }
+  .top10-table th {
+    text-align: left;
+    padding: 10px 16px;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-light);
+    border-bottom: 2px solid var(--border);
+  }
+  .top10-table td {
+    padding: 14px 16px;
+    background: #fff;
+    vertical-align: middle;
+  }
+  .top10-table tr td:first-child {
+    border-radius: 10px 0 0 10px;
+    font-weight: 700;
+    font-size: 1.1em;
+    text-align: center;
+  }
+  .top10-table tr td:last-child { border-radius: 0 10px 10px 0; }
+  .rank-1 td:first-child { background: var(--gold); color: #fff; font-size: 1.3em; }
+  .rank-2 td:first-child { background: #C0C0C0; color: #fff; }
+  .rank-3 td:first-child { background: #CD7F32; color: #fff; }
+  .rank-other td:first-child { background: #f5f5f5; color: #999; }
+  .stars { color: var(--gold); font-size: 1.1em; letter-spacing: 2px; }
+  .shop-name { font-weight: 700; font-size: 1.05em; }
+  .shop-type { font-size: 0.85em; color: var(--text-light); }
+  .shop-mentions { font-size: 0.8em; color: #999; }
+
+  /* ── Restaurant Cards ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .card-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.2em;
+    font-weight: 700;
+  }
+  .card-rating { font-size: 0.9em; }
+  .card-type {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: #d4740e;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.78em;
+    margin-bottom: 10px;
+  }
+  .card-info {
+    font-size: 0.9em;
+    color: var(--text-light);
+    margin-bottom: 6px;
+  }
+  .card-info .icon { margin-right: 6px; }
+  .card-dishes {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .dish-tag {
+    background: #fef5e7;
+    border: 1px solid #fdebd0;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 0.82em;
+    color: #b8730e;
+  }
+  .card-tip {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #fdf2f2;
+    border-left: 3px solid var(--accent-1);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.83em;
+    color: #8b1a1a;
+  }
+  .card-warn {
+    background: #fff5f5;
+    border: 1px solid #fecaca;
+  }
+  .card-warn .card-name { color: #999; }
+
+  /* ── Sub-section ── */
+  .sub-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.4em;
+    font-weight: 700;
+    margin: 36px 0 18px;
+    padding-left: 14px;
+    border-left: 4px solid var(--gold);
+  }
+
+  /* ── Compact Table ── */
+  .compact-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92em;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .compact-table th {
+    background: #fafafa;
+    text-align: left;
+    padding: 12px 16px;
+    font-weight: 600;
+    border-bottom: 2px solid var(--border);
+    font-size: 0.85em;
+  }
+  .compact-table td { padding: 10px 16px; border-bottom: 1px solid #f5f5f5; }
+  .compact-table tr:last-child td { border-bottom: none; }
+  .compact-table .warn-row { background: #fffafa; }
+  .compact-table .warn-icon { color: var(--accent-1); }
+
+  /* ── Districts ── */
+  .district-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+  .district-card {
+    background: #fff;
+    padding: 18px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .district-card .name { font-weight: 700; margin-bottom: 4px; }
+  .district-card .desc { font-size: 0.85em; color: var(--text-light); }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+    font-size: 0.85em;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2em; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .stats-bar { gap: 20px; }
+    .top10-table { font-size: 0.85em; }
+    .top10-table td { padding: 10px 8px; }
+  }
+
+  /* ── Back to top ── */
+  .back-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 44px;
+    height: 44px;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2em;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 100;
+  }
+  .back-top.visible { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header class="hero">
+  <span class="emoji-deco">🍜</span>
+  <span class="emoji-deco">🥟</span>
+  <span class="emoji-deco">🍖</span>
+  <h1>西安美食店铺报告</h1>
+  <p class="subtitle">群聊「面屋藏玄(总店)」聊天记录整理 · 纯群友真实口碑</p>
+  <p class="meta">📅 数据范围 2025-11-04 ~ 2026-06-27 &nbsp;|&nbsp; 💬 6,637 条消息 &nbsp;|&nbsp; 🍽️ 1,656 条美食讨论</p>
+</header>
+
+<!-- ═══════════ STATS ═══════════ -->
+<div class="stats-bar">
+  <div class="stat"><div class="num">50+</div><div class="label">收录店铺</div></div>
+  <div class="stat"><div class="num">7</div><div class="label">美食分类</div></div>
+  <div class="stat"><div class="num">10</div><div class="label">TOP 推荐</div></div>
+  <div class="stat"><div class="num">7.5</div><div class="label">覆盖月数</div></div>
+</div>
+
+<!-- ═══════════ MAIN CONTENT ═══════════ -->
+<main class="container">
+
+<!-- ── TOP 10 ── -->
+<section class="section">
+  <h2 class="section-title">🏆 群内最受欢迎 TOP 10</h2>
+  <p class="section-desc">基于群友讨论热度与推荐力度综合排序</p>
+  <table class="top10-table">
+    <thead>
+      <tr><th>#</th><th>店铺</th><th>类型</th><th>评分</th><th>提及</th></tr>
+    </thead>
+    <tbody>
+      <tr class="rank-1">
+        <td>1</td>
+        <td><div class="shop-name">面屋藏玄</div></td>
+        <td class="shop-type">日式拉面</td>
+        <td class="stars">★★★★★</td>
+        <td class="shop-mentions">核心</td>
+      </tr>
+      <tr class="rank-2">
+        <td>2</td>
+        <td><div class="shop-name">黄牛村</div></td>
+        <td class="shop-type">韩国烤肉</td>
+        <td class="stars">★★★★★</td>
+        <td class="shop-mentions">~15次</td>
+      </tr>
+      <tr class="rank-3">
+        <td>3</td>
+        <td><div class="shop-name">苏福记海鲜佬</div></td>
+        <td class="shop-type">粤菜/海鲜</td>
+        <td class="stars">★★★★</td>
+        <td class="shop-mentions">~5次</td>
+      </tr>
+      <tr class="rank-other"><td>4</td><td><div class="shop-name">托克逊9号</div></td><td class="shop-type">新疆拌面</td><td class="stars">★★★★</td><td class="shop-mentions">~10次</td></tr>
+      <tr class="rank-other"><td>5</td><td><div class="shop-name">滨寿司</div></td><td class="shop-type">回转寿司</td><td class="stars">★★★★</td><td class="shop-mentions">多次</td></tr>
+      <tr class="rank-other"><td>6</td><td><div class="shop-name">魏客</div></td><td class="shop-type">中西融合</td><td class="stars">★★★</td><td class="shop-mentions">~3次</td></tr>
+      <tr class="rank-other"><td>7</td><td><div class="shop-name">泷吉屋</div></td><td class="shop-type">居酒屋</td><td class="stars">★★★</td><td class="shop-mentions">~2次</td></tr>
+      <tr class="rank-other"><td>8</td><td><div class="shop-name">福建海鲜面</div></td><td class="shop-type">福建小吃</td><td class="stars">★★★</td><td class="shop-mentions">~6次</td></tr>
+      <tr class="rank-other"><td>9</td><td><div class="shop-name">阿给</div></td><td class="shop-type">台湾菜</td><td class="stars">★★★</td><td class="shop-mentions">~3次</td></tr>
+      <tr class="rank-other"><td>10</td><td><div class="shop-name">松松炸鸡</div></td><td class="shop-type">韩式炸鸡</td><td class="stars">★★★</td><td class="shop-mentions">~3次</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ── 一、日式料理 ── -->
+<section class="section">
+  <h2 class="section-title">🍜 日式拉面 / 居酒屋 / 寿司</h2>
+
+  <!-- 面屋藏玄 -->
+  <div class="cards-grid">
+    <div class="card" style="grid-column: 1 / -1; border: 2px solid var(--gold); background: linear-gradient(135deg, #fffdf7, #fff);">
+      <div class="card-header">
+        <div class="card-name" style="font-size:1.5em;">🥇 面屋藏玄</div>
+        <div class="card-rating stars">★★★★★</div>
+      </div>
+      <div class="card-type">日式拉面专门店</div>
+      <div class="card-info"><span class="icon">📍</span><strong>五路口总店</strong>：民乐园万达附近（周一休，17:00起）</div>
+      <div class="card-info"><span class="icon">📍</span><strong>高新店</strong>：旺座国际城南商铺（延平门站C2口，至20:30）</div>
+      <div class="card-info"><span class="icon">📍</span><strong>美院店/面屋弥</strong>：西安美术学院附近（2026年3月新开）</div>
+      <div class="card-info"><span class="icon">💬</span>群友公认西安最好吃的拉面，"一骑绝尘"。炸猪排被誉为"西安最强"。</div>
+      <div class="card-dishes">
+        <span class="dish-tag">🥇 凪（Nagi）</span>
+        <span class="dish-tag">鸡白汤拉面</span>
+        <span class="dish-tag">奶油玉米味增拉面</span>
+        <span class="dish-tag">蘸面/沾面</span>
+        <span class="dish-tag">二郎拉面</span>
+        <span class="dish-tag">藏玄牛</span>
+        <span class="dish-tag">🥇 炸猪排</span>
+        <span class="dish-tag">三重焦糖芝士蛋糕</span>
+      </div>
+      <div class="card-tip">💡 周末限定通过群内投票决定；常下午四五点售罄；有扭蛋机抽奖活动</div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">其他日料推荐</h3>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-header"><div class="card-name">泷吉屋</div><div class="card-rating stars">★★★</div></div>
+      <div class="card-type">关西风居酒屋</div>
+      <div class="card-info"><span class="icon">📍</span>总店优于万象天地分店</div>
+      <div class="card-info"><span class="icon">💬</span>总店好评，万象天地"一般般"。老板会主动询问顾客意见。不喝酒也可以去。</div>
+      <div class="card-dishes"><span class="dish-tag">煮物</span><span class="dish-tag">奶油乌冬</span><span class="dish-tag">烧鸟</span><span class="dish-tag">牛肉饭</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">梅亭</div><div class="card-rating stars">★★★</div></div>
+      <div class="card-type">烧鸟专门店</div>
+      <div class="card-info"><span class="icon">📍</span>推荐去高新店</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">滨寿司</div><div class="card-rating stars">★★★★</div></div>
+      <div class="card-type">回转寿司</div>
+      <div class="card-info"><span class="icon">📍</span>小寨、高新万达ONE等</div>
+      <div class="card-info"><span class="icon">💬</span>"本来就好吃"，公认好评，但排队极长（曾600+桌）</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">序吉</div><div class="card-rating stars">★★★</div></div>
+      <div class="card-type">高端日料 Omakase</div>
+      <div class="card-info"><span class="icon">💰</span>798元套餐，含和牛、金枪鱼、海胆、鲍鱼</div>
+      <div class="card-info"><span class="icon">💬</span>许师傅主厨，菜单一月一换</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">御牛道</div><div class="card-rating stars">★★★</div></div>
+      <div class="card-type">日式烤肉</div>
+      <div class="card-info"><span class="icon">💬</span>服务好，吃完身上没味道</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">醉鸟</div><div class="card-rating stars">★★★</div></div>
+      <div class="card-type">烧鸟/居酒屋</div>
+      <div class="card-info"><span class="icon">📍</span>南院门</div>
+      <div class="card-info"><span class="icon">💬</span>干式熟成鱼为特色</div>
+    </div>
+
+    <div class="card card-warn">
+      <div class="card-header"><div class="card-name">藏拙（高新店）</div><div class="card-rating stars">★</div></div>
+      <div class="card-type">日式料理</div>
+      <div class="card-info"><span class="icon">⚠️</span>群友评价"难吃"，不推荐</div>
+    </div>
+
+    <div class="card card-warn">
+      <div class="card-header"><div class="card-name">温野菜</div><div class="card-rating stars">★</div></div>
+      <div class="card-type">日式火锅</div>
+      <div class="card-info"><span class="icon">⚠️</span>"不中啊"，不推荐</div>
+    </div>
+  </div>
+
+  <!-- 其他日料一览 -->
+  <table class="compact-table" style="margin-top:18px;">
+    <thead><tr><th>店铺</th><th>类型</th><th>简评</th></tr></thead>
+    <tbody>
+      <tr><td>円吉</td><td>烧鸟</td><td>有人推荐</td></tr>
+      <tr><td>円满</td><td>烧鸟</td><td>推荐去高新店</td></tr>
+      <tr><td>鸟鹏</td><td>连锁烧鸟</td><td>"还行"</td></tr>
+      <tr><td>大象酒厂</td><td>居酒屋</td><td>蛤蜊比龙藏好吃</td></tr>
+      <tr><td>业余厨子</td><td>烧鸟带炒菜</td><td>酒柜多日本啤酒，环境一般</td></tr>
+      <tr><td>八重米</td><td>大阪烧</td><td>"能吃"，不如原力场</td></tr>
+      <tr><td>魏本道</td><td>日式</td><td>菜量超大，味道普通</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ── 二、韩国料理 ── -->
+<section class="section">
+  <h2 class="section-title">🇰🇷 韩国料理</h2>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-header"><div class="card-name">🥇 黄牛村</div><div class="card-rating stars">★★★★★</div></div>
+      <div class="card-type">韩国烤肉</div>
+      <div class="card-info"><span class="icon">📍</span>绿地附近</div>
+      <div class="card-info"><span class="icon">💬</span>朝鲜族朋友推荐，群友"去的最多的店"。老板是韩国人。</div>
+      <div class="card-dishes"><span class="dish-tag">🥇 烤牛肠</span><span class="dish-tag">五花肉</span><span class="dish-tag">惊喜小菜</span><span class="dish-tag">特制甜米汤</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">松松炸鸡</div><div class="card-rating stars">★★★</div></div>
+      <div class="card-type">韩式炸鸡</div>
+      <div class="card-info"><span class="icon">💬</span>"不太喜欢炸鸡的人，吃了都上瘾"</div>
+      <div class="card-dishes"><span class="dish-tag">酱油味</span><span class="dish-tag">火鸡辣味</span></div>
+      <div class="card-tip">💡 外卖价格偏高，建议空气炸锅回温</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">古娅烤肉</div><div class="card-rating stars">★★★</div></div>
+      <div class="card-type">韩式/融合烤肉</div>
+      <div class="card-info"><span class="icon">💬</span>群友列为西安烤肉TOP2之一</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">明洞</div><div class="card-rating stars">★★</div></div>
+      <div class="card-type">韩国料理</div>
+      <div class="card-info"><span class="icon">💬</span>老板是韩国人</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 三、西安本地美食 ── -->
+<section class="section">
+  <h2 class="section-title">🥟 西安本地 / 西北美食</h2>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-header"><div class="card-name">秦豫肉夹馍</div><div class="card-rating stars">★★★</div></div>
+      <div class="card-type">西安肉夹馍</div>
+      <div class="card-dishes"><span class="dish-tag">🥇 优质肉夹馍</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">朱秀英葫芦头</div><div class="card-rating stars">★★★</div></div>
+      <div class="card-type">葫芦头泡馍</div>
+      <div class="card-dishes"><span class="dish-tag">葫芦头泡馍</span><span class="dish-tag">梆梆肉</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">小南门熏肉大饼</div><div class="card-rating stars">★★★</div></div>
+      <div class="card-type">西安小吃</div>
+      <div class="card-info"><span class="icon">📍</span>小南门</div>
+      <div class="card-info"><span class="icon">💬</span>"确实好吃"，老白推荐</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">陕拾叁</div><div class="card-rating stars">★★★</div></div>
+      <div class="card-type">西安冰淇淋/甜点</div>
+      <div class="card-info"><span class="icon">💬</span>一次吃了20个球</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">山西打卤面</div><div class="card-rating stars">★★</div></div>
+      <div class="card-type">面馆</div>
+      <div class="card-info"><span class="icon">📍</span>面屋总店附近</div>
+      <div class="card-info"><span class="icon">💬</span>勾芡比较重，卤蛋不错</div>
+    </div>
+
+    <div class="card card-warn">
+      <div class="card-header"><div class="card-name">三丰面</div><div class="card-rating stars">★</div></div>
+      <div class="card-type">面馆</div>
+      <div class="card-info"><span class="icon">⚠️</span>"再也不去了"</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 四、新疆菜 ── -->
+<section class="section">
+  <h2 class="section-title">🐑 新疆菜</h2>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-header"><div class="card-name">🥇 托克逊9号</div><div class="card-rating stars">★★★★</div></div>
+      <div class="card-type">新疆拌面</div>
+      <div class="card-info"><span class="icon">📍</span>电视塔附近</div>
+      <div class="card-info"><span class="icon">💬</span>"香到操作变形"，群内热门</div>
+      <div class="card-dishes"><span class="dish-tag">🥇 干煸炒面</span><span class="dish-tag">过油肉拌面</span><span class="dish-tag">铁签子羊肉串</span><span class="dish-tag">油包肝</span></div>
+      <div class="card-tip">💡 无限免费加面！人均约50元</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">胡杨林餐厅</div><div class="card-rating stars">★★★</div></div>
+      <div class="card-type">新疆菜</div>
+      <div class="card-info"><span class="icon">💬</span>出品价格都不错</div>
+      <div class="card-dishes"><span class="dish-tag">茄子拌面</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">阿丽娅</div><div class="card-rating stars">★★</div></div>
+      <div class="card-type">新疆菜</div>
+      <div class="card-info"><span class="icon">📍</span>南郊创客大街</div>
+      <div class="card-info"><span class="icon">💬</span>各店出品完全不一样，品控堪忧</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 五、粤菜/台菜/海鲜 ── -->
+<section class="section">
+  <h2 class="section-title">🦐 粤菜 / 台湾菜 / 海鲜</h2>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-header"><div class="card-name">🥇 苏福记海鲜佬</div><div class="card-rating stars">★★★★</div></div>
+      <div class="card-type">粤菜/海鲜</div>
+      <div class="card-info"><span class="icon">📍</span>高新</div>
+      <div class="card-info"><span class="icon">💬</span>广东人认证，"比徐记好吃，比徐记便宜"。辣子鸡"无敌的牛逼"。</div>
+      <div class="card-dishes"><span class="dish-tag">🥇 辣子鸡</span><span class="dish-tag">海鲜</span></div>
+      <div class="card-tip">💡 晚8点后有折扣</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">福建海鲜面</div><div class="card-rating stars">★★★</div></div>
+      <div class="card-type">福建小吃</div>
+      <div class="card-info"><span class="icon">📍</span>北郊</div>
+      <div class="card-info"><span class="icon">💬</span>汤底如日式猪骨浓汤，料多（干贝、虾仁、蚵仔）。小份更合适。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">阿给</div><div class="card-rating stars">★★★</div></div>
+      <div class="card-type">台湾菜</div>
+      <div class="card-info"><span class="icon">📍</span>东三道巷</div>
+      <div class="card-info"><span class="icon">💬</span>"挺正宗"，"饭和面线就够香了"</div>
+      <div class="card-dishes"><span class="dish-tag">🥇 三杯鸡</span><span class="dish-tag">面线</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">鱼尾沙茶面</div><div class="card-rating stars">★★</div></div>
+      <div class="card-type">沙茶面</div>
+      <div class="card-info"><span class="icon">💰</span>美团9.9，加一碗面很满足</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 六、烤肉/烧烤 ── -->
+<section class="section">
+  <h2 class="section-title">🥩 烤肉 / 烧烤</h2>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-header"><div class="card-name">新潮流烧烤</div><div class="card-rating stars">★★★</div></div>
+      <div class="card-type">烧烤</div>
+      <div class="card-info"><span class="icon">📍</span>美院附近</div>
+      <div class="card-info"><span class="icon">💬</span>"美院学生几乎都吃过"</div>
+      <div class="card-dishes"><span class="dish-tag">油边</span><span class="dish-tag">苕皮</span><span class="dish-tag">生蚝（新鲜）</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">东北烧烤</div><div class="card-rating stars">★★★</div></div>
+      <div class="card-type">烧烤</div>
+      <div class="card-dishes"><span class="dish-tag">肉筋（必点）</span><span class="dish-tag">五花肉（必点）</span><span class="dish-tag">刀削面（一绝）</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">费萨尔</div><div class="card-rating stars">★★★</div></div>
+      <div class="card-type">烤肉</div>
+      <div class="card-info"><span class="icon">⏳</span>排队约2小时</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">郭楠</div><div class="card-rating stars">★★</div></div>
+      <div class="card-type">烧烤</div>
+      <div class="card-info"><span class="icon">⏳</span>排队排得离谱</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-name">烤匠</div><div class="card-rating stars">★★</div></div>
+      <div class="card-type">烤鱼</div>
+      <div class="card-info"><span class="icon">📍</span>赛格</div>
+      <div class="card-info"><span class="icon">⚠️</span>排队8小时起</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 七、中西融合/其他 ── -->
+<section class="section">
+  <h2 class="section-title">🍽️ 中西融合 / 其他</h2>
+  <table class="compact-table">
+    <thead><tr><th>店铺</th><th>类型</th><th>地址</th><th>简评</th></tr></thead>
+    <tbody>
+      <tr><td><strong>魏客</strong></td><td>中西融合</td><td>—</td><td>双椒鸡乌冬面"百吃不厌"；菜量按2-3人设计</td></tr>
+      <tr><td><strong>魏斯理</strong></td><td>同系列</td><td>—</td><td>沙拉不错，"吃草比较爽"</td></tr>
+      <tr><td><strong>北京厨房</strong></td><td>中餐</td><td>—</td><td>被推荐</td></tr>
+      <tr><td><strong>淮扬府</strong></td><td>淮扬菜</td><td>万象城</td><td>被推荐</td></tr>
+      <tr><td><strong>娘家牛排屋</strong></td><td>西餐</td><td>大都荟</td><td>被推荐</td></tr>
+      <tr><td><strong>扎酷扎酷</strong></td><td>冰淇淋</td><td>—</td><td>焙茶味、牛乳味都不错</td></tr>
+      <tr><td><strong>友联食所</strong></td><td>新店</td><td>—</td><td>三宝乐啤酒冰杯，柚子生啤</td></tr>
+      <tr><td><strong>站点披萨</strong></td><td>披萨</td><td>—</td><td>24寸披萨一人吃完（群友战绩）</td></tr>
+      <tr><td><strong>宜家餐厅</strong></td><td>简餐</td><td>—</td><td>丸子、热狗、甜筒还可以，饭不行</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ── 美食集中区域 ── -->
+<section class="section">
+  <h2 class="section-title">🗺️ 美食集中区域</h2>
+  <div class="district-grid">
+    <div class="district-card">
+      <div class="name">🏬 3511</div>
+      <div class="desc">"全是吃的"</div>
+    </div>
+    <div class="district-card">
+      <div class="name">🛣️ 大寨路</div>
+      <div class="desc">"一条路都是吃的"</div>
+    </div>
+    <div class="district-card">
+      <div class="name">🏘️ 民乐园万达</div>
+      <div class="desc">面屋藏玄总店所在地，餐厅密集</div>
+    </div>
+    <div class="district-card">
+      <div class="name">🏢 大都荟</div>
+      <div class="desc">各种餐厅聚集</div>
+    </div>
+    <div class="district-card">
+      <div class="name">💻 高新创业街区</div>
+      <div class="desc">有台湾菜等</div>
+    </div>
+    <div class="district-card" style="border-color: #fecaca;">
+      <div class="name">⚠️ 回民街</div>
+      <div class="desc">群友："超过1元的就别吃了"</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 避雷提醒 ── -->
+<section class="section">
+  <h2 class="section-title">❌ 避雷提醒</h2>
+  <table class="compact-table">
+    <thead><tr><th>店铺/品类</th><th>避雷原因</th></tr></thead>
+    <tbody>
+      <tr class="warn-row"><td><span class="warn-icon">⚠️</span> 藏拙（高新店）</td><td>"难吃"</td></tr>
+      <tr class="warn-row"><td><span class="warn-icon">⚠️</span> 三丰面</td><td>"再也不去了"</td></tr>
+      <tr class="warn-row"><td><span class="warn-icon">⚠️</span> 西安天妇罗店</td><td>"纯韭菜店"</td></tr>
+      <tr class="warn-row"><td><span class="warn-icon">⚠️</span> 盐鸡锅</td><td>被点名批评</td></tr>
+      <tr class="warn-row"><td><span class="warn-icon">⚠️</span> 回民街坑店</td><td>"四家店一家是垃圾"</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p>📅 报告生成于 2026-06-28 &nbsp;|&nbsp; 数据来源：群聊「面屋藏玄(总店)」&nbsp;|&nbsp; 纯群友真实口碑，仅供参考</p>
+</footer>
+
+<button class="back-top" id="backTop" title="回到顶部">↑</button>
+
+<script>
+  const btn = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 600);
+  });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>
